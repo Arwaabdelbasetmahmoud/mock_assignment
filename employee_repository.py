@@ -1,0 +1,18 @@
+import requests
+
+class EmployeeRepository:
+    """Class responsible for retrieving employee data from an API."""
+
+    def __init__(self, api_url):
+        self.api_url = api_url
+
+    def get_employees(self):
+        """Fetch employees from API and return a sorted list by id."""
+        response = requests.get(self.api_url)
+
+        if response.status_code != 200:
+            raise Exception("Failed to fetch employees")
+
+        employees = response.json()
+        sorted_employees = sorted(employees, key=lambda x: x['id'])
+        return sorted_employees
